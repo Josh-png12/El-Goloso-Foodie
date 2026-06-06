@@ -3,25 +3,89 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --obsidian: #0d0d0d;
+  --carbon: #161616;
+  --ember: #cc2222;
+  --gold: #e8b84b;
+  --cream: #f0ece4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--obsidian);
+  color: var(--cream);
+  overflow-x: hidden;
+  font-family: 'Nunito', sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #cc2222;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e8b84b;
+}
+
+::selection {
+  background: #cc2222;
+  color: #f0ece4;
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .font-display {
+    font-family: 'Bebas Neue', sans-serif !important;
+    letter-spacing: 0.02em;
   }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #e8b84b 0%, #f5d07a 50%, #c49a2e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-ember {
+    background: linear-gradient(135deg, #cc2222 0%, #ff4444 50%, #991a1a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .ring-glow-ember {
+    box-shadow: 0 0 20px rgba(204, 34, 34, 0.3), 0 0 60px rgba(204, 34, 34, 0.1);
+  }
+
+  .ring-glow-gold {
+    box-shadow: 0 0 20px rgba(232, 184, 75, 0.3), 0 0 60px rgba(232, 184, 75, 0.1);
+  }
+}
+
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.06; transform: scale(1); }
+  50% { opacity: 0.12; transform: scale(1.02); }
+}
+
+.ring-pulse {
+  animation: ring-pulse 4s ease-in-out infinite;
+}
+
+.ring-pulse-delay {
+  animation: ring-pulse 4s ease-in-out infinite 1.5s;
+}
+
+.ring-pulse-delay-2 {
+  animation: ring-pulse 4s ease-in-out infinite 3s;
 }

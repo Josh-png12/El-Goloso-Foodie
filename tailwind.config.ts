@@ -9,8 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        obsidian: "#0d0d0d",
+        carbon: "#161616",
+        ember: "#CC2222",
+        gold: "#E8B84B",
+        cream: "#f0ece4",
+        "ember-dark": "#991a1a",
+        "gold-muted": "#c49a2e",
+      },
+      fontFamily: {
+        bebas: ["'Bebas Neue'", "sans-serif"],
+        nunito: ["'Nunito'", "sans-serif"],
+        display: ["'Bebas Neue'", "sans-serif"],
+      },
+      backgroundImage: {
+        "radial-dark":
+          "radial-gradient(ellipse at 50% 0%, #1a0808 0%, #0d0d0d 60%)",
       },
     },
   },
