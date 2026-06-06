@@ -61,6 +61,51 @@ export default function Hero() {
         }}
       />
 
+      {/* Wayuu geometric pattern — rombos costeños */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.07]">
+        <svg
+          className="absolute inset-0 w-full h-full"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <pattern
+              id="wayuu"
+              x="0"
+              y="0"
+              width="48"
+              height="48"
+              patternUnits="userSpaceOnUse"
+            >
+              {/* Main diamond */}
+              <polygon
+                points="24,4 44,24 24,44 4,24"
+                fill="none"
+                stroke="#CC2222"
+                strokeWidth="1"
+              />
+              {/* Inner diamond */}
+              <polygon
+                points="24,12 36,24 24,36 12,24"
+                fill="none"
+                stroke="#CC2222"
+                strokeWidth="0.6"
+              />
+              {/* Center dot */}
+              <circle cx="24" cy="24" r="1.5" fill="#CC2222" />
+              {/* Corner ticks */}
+              <line x1="24" y1="0" x2="24" y2="4" stroke="#CC2222" strokeWidth="0.5" />
+              <line x1="24" y1="44" x2="24" y2="48" stroke="#CC2222" strokeWidth="0.5" />
+              <line x1="0" y1="24" x2="4" y2="24" stroke="#CC2222" strokeWidth="0.5" />
+              <line x1="44" y1="24" x2="48" y2="24" stroke="#CC2222" strokeWidth="0.5" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#wayuu)" />
+        </svg>
+        {/* Fade edges so pattern dissolves naturally */}
+        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/60 via-transparent to-obsidian/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-obsidian/40 via-transparent to-obsidian/40" />
+      </div>
+
       {/* Decorative rings */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
         {[400, 600, 800, 1000].map((size, i) => (

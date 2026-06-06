@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { SERVICES, PAYMENT_NOTE, SITE, Service } from "@/lib/constants";
+import ReachCalculator from "@/components/ReachCalculator";
 
 const tierStyles: Record<
   Service["tier"],
@@ -132,6 +133,9 @@ export default function Services() {
         >
           * {PAYMENT_NOTE}
         </motion.p>
+
+        {/* Reach calculator */}
+        <ReachCalculator />
       </div>
     </section>
   );

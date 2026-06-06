@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import Image from "next/image";
 import { SITE } from "@/lib/constants";
 
 const WhatsAppIcon = () => (
@@ -21,8 +22,7 @@ export default function CTA() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="relative py-32 lg:py-40 overflow-hidden">
-      {/* Gradient background */}
+    <section className="relative py-24 lg:py-32 overflow-hidden">
       <div
         className="absolute inset-0"
         style={{
@@ -32,68 +32,100 @@ export default function CTA() {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-obsidian via-transparent to-obsidian" />
 
-      {/* Decorative element */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full border border-ember/8 ring-pulse pointer-events-none" />
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full border border-ember/4 ring-pulse-delay pointer-events-none" />
+      {/* Decorative rings */}
+      <div className="absolute left-1/4 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full border border-ember/8 ring-pulse pointer-events-none hidden lg:block" />
+      <div className="absolute left-1/4 top-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full border border-ember/4 ring-pulse-delay pointer-events-none hidden lg:block" />
 
-      <div ref={ref} className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="text-xs text-cream/40 tracking-widest uppercase font-nunito mb-6 block"
-        >
-          Hablemos
-        </motion.span>
+      <div
+        ref={ref}
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left — Text */}
+          <div>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5 }}
+              className="text-xs text-cream/40 tracking-widest uppercase font-nunito mb-6 block"
+            >
+              Hablemos
+            </motion.span>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-display text-5xl sm:text-6xl lg:text-8xl text-cream mb-6 leading-none"
-        >
-          ¿Listo para{" "}
-          <span className="text-gradient-ember">llenar</span>
-          <br />
-          tu negocio?
-        </motion.h2>
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="font-display text-5xl sm:text-6xl lg:text-7xl text-cream mb-6 leading-none"
+            >
+              ¿Listo para{" "}
+              <span className="text-gradient-ember">llenar</span>
+              <br />
+              tu negocio?
+            </motion.h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-cream/50 font-nunito text-lg mb-12 max-w-xl mx-auto"
-        >
-          Un solo Reel puede cambiar la noche de tu negocio.
-          Escríbeme y coordinamos.
-        </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-cream/50 font-nunito text-lg mb-10 max-w-md"
+            >
+              Un solo Reel puede cambiar la noche de tu negocio.
+              Escríbeme y coordinamos.
+            </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-wrap justify-center gap-4"
-        >
-          <a
-            href={SITE.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1da851] text-white font-semibold px-8 py-4 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg"
-            style={{ boxShadow: "0 0 30px rgba(37,211,102,0.3)" }}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-wrap gap-4"
+            >
+              <a
+                href={SITE.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1da851] text-white font-semibold px-8 py-4 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg"
+                style={{ boxShadow: "0 0 30px rgba(37,211,102,0.3)" }}
+              >
+                <WhatsAppIcon />
+                WhatsApp
+              </a>
+              <a
+                href={SITE.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 border border-cream/20 hover:border-cream/50 text-cream font-semibold px-8 py-4 rounded-full transition-all duration-200 hover:bg-white/5 hover:scale-105 active:scale-95"
+              >
+                <InstagramIcon />
+                Instagram
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Right — Phone mockup image */}
+          <motion.div
+            initial={{ opacity: 0, x: 50, rotate: 3 }}
+            animate={inView ? { opacity: 1, x: 0, rotate: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="flex justify-center lg:justify-end"
           >
-            <WhatsAppIcon />
-            WhatsApp
-          </a>
-          <a
-            href={SITE.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 border border-cream/20 hover:border-cream/50 text-cream font-semibold px-8 py-4 rounded-full transition-all duration-200 hover:bg-white/5 hover:scale-105 active:scale-95"
-          >
-            <InstagramIcon />
-            Instagram
-          </a>
-        </motion.div>
+            <div className="relative w-64 sm:w-80 lg:w-72 xl:w-80">
+              {/* Glow behind image */}
+              <div
+                className="absolute inset-0 scale-90 blur-3xl rounded-full opacity-30"
+                style={{ background: "radial-gradient(#CC2222, transparent)" }}
+              />
+              <Image
+                src="/assets/miguel-phone-trabajemos-juntos.png"
+                alt="Miguel Ospino — El Goloso Foodie"
+                width={400}
+                height={600}
+                className="relative z-10 w-full h-auto drop-shadow-2xl"
+                style={{ filter: "drop-shadow(0 20px 60px rgba(204,34,34,0.25))" }}
+              />
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -73,6 +73,17 @@ body {
   }
 }
 
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+  display: inline-flex;
+  min-width: max-content;
+}
+
 @keyframes ring-pulse {
   0%, 100% { opacity: 0.06; transform: scale(1); }
   50% { opacity: 0.12; transform: scale(1.02); }
